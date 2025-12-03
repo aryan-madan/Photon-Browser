@@ -9,22 +9,36 @@ pub struct Node {
 
 pub fn build(tokens: Vec<Token>) -> Node {
     let mut stack: Vec<Node> = vec![];
-    let root = Node { name: "root".into(), value: "".into(), children: vec![] };
-    stack.push(root);
+    let initial_root = Node { name: "root".into(), value: "".into(), children: vec![] };
+    stack.push(initial_root.clone());
 
     for token in tokens.into_iter() {
         if token.kind == "tag" {
             let raw = token.value;
+            
+            let tag_name = raw.split_whitespace().next().unwrap_or("").to_string();
+
             if raw.starts_with('/') {
-                if stack.len() > 1 {
-                    let node = stack.pop().unwrap();
+                let expected_name = raw.trim_start_matches('/').split_whitespace().next().unwrap_or("");
+                
+                let mut closed_node: Option<Node> = None;
+                while let Some(top) = stack.pop() {
+                    if top.name == expected_name {
+                        closed_node = Some(top);
+                        break;
+                    }
+                    if stack.len() > 0 {
+                        stack.last_mut().unwrap().children.push(top);
+                    }
+                }
+
+                if let Some(node) = closed_node {
                     if let Some(parent) = stack.last_mut() {
                         parent.children.push(node);
                     }
                 }
             } else {
-                let name = raw.split_whitespace().next().unwrap_or("div").to_string();
-                let node = Node { name, value: "".into(), children: vec![] };
+                let node = Node { name: tag_name, value: "".into(), children: vec![] };
                 stack.push(node);
             }
         } else {
@@ -41,5 +55,9 @@ pub fn build(tokens: Vec<Token>) -> Node {
         }
     }
 
-    stack.remove(0)
+    if stack.len() == 1 {
+        stack.remove(0)
+    } else {
+        initial_root
+    }
 }
