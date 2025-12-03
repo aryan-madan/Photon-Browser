@@ -1,0 +1,12 @@
+[package]
+name = "photon"
+version = "0.1.0"
+edition = "2021"
+
+[dependencies]
+reqwest = { version = "0.12", features = ["blocking", "rustls-tls"] }
+winit = "0.28"
+pixels = "0.13"
+log = "0.4"
+env_logger = "0.10"
+fontdue = "0.7"
