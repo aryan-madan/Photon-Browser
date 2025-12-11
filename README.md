@@ -23,6 +23,22 @@ i wanted to understand how browsers actually work under the hood. parsing, rende
 
 so, i made this :D
 
+## installation
+
+### from source
+```bash
+# clone the repo
+git clone https://github.com/aryan-madan/Photon-Browser
+cd photon-browser
+
+# build release version
+cargo build --release
+
+# run it
+./target/release/photon_browser
+```
+or you can download the .exe from releases tab
+
 ## how it works
 
 1. **fetch** → downloads html via http
