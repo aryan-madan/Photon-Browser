@@ -1,12 +1,10 @@
-<img src="./assets/banner.png" alt="Photon Browser Banner" />
-
 # photon browser
 (yes, it's a browser built from scratch in rust)
 
 a minimal web browser that renders html, parses css, executes javascript.
 
 ## demo
-![Photon Browser Demo](./assets/demo.gif)
+https://github.com/user-attachments/assets/573b66bc-b640-4778-91a5-2eb5829c3047
 
 ## what is this?
 it's a custom web browser written entirely in rust. no webkit, no chromium, no gecko. just pure rust rendering HTML to pixels on your screen. it tokenizes HTML, builds a DOM tree, computes styles with CSS specificity, performs layout calculations, and paints everything to a framebuffer.
